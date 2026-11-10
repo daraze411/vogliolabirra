@@ -506,9 +506,36 @@
     }).catch(function () {});
   }
 
+  /* ---------- Versione gluten free ---------- */
+  // Stessa pagina, indirizzo con #gluten-free: si può condividere e il tasto indietro torna alla normale.
+  var MODO_GF = "#gluten-free";
+
+  function applicaModo() {
+    var gf = location.hash === MODO_GF;
+    document.documentElement.classList.toggle("gluten-free", gf);
+    $("#fascia-gf").hidden = !gf;
+    var b = $("#gluten-free");
+    b.textContent = gf ? "🍺 TORNA ALLA VERSIONE NORMALE" : "🌾 VERSIONE GLUTEN FREE";
+    b.setAttribute("aria-pressed", gf ? "true" : "false");
+    var colore = document.querySelector('meta[name="theme-color"]');
+    if (colore) colore.setAttribute("content", gf ? "#39424A" : "#3B2210");
+    adattaTutte();
+  }
+
+  function cambiaModo() {
+    var gf = location.hash === MODO_GF;
+    history.pushState(null, "", gf ? location.pathname + location.search : MODO_GF);
+    applicaModo();
+  }
+
   /* ---------- Avvio ---------- */
 
   document.addEventListener("DOMContentLoaded", function () {
+    applicaModo();
+    $("#gluten-free").addEventListener("click", cambiaModo);
+    window.addEventListener("popstate", applicaModo);
+    window.addEventListener("hashchange", applicaModo);
+
     $$("[data-interroga]").forEach(function (b) {
       b.addEventListener("click", function () { interroga(b.getAttribute("data-interroga"), b); });
     });

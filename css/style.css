@@ -405,6 +405,90 @@ body {
   cursor: pointer;
 }
 
+/* ---------- Pulsante versione gluten free ---------- */
+
+.interruttore {
+  display: block;
+  margin: 12px auto 0;
+  min-height: 36px;
+  padding: 6px 16px;
+  font: inherit;
+  font-weight: 700;
+  font-size: .8rem;
+  letter-spacing: .08em;
+  color: var(--marrone);
+  background: transparent;
+  border: 2px dashed var(--marrone);
+  border-radius: 999px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.interruttore:hover { background: var(--crema-scura); }
+.interruttore:focus-visible { outline: 3px solid var(--ambra-scura); outline-offset: 3px; }
+
+/* ---------- Versione gluten free: stessa pagina, birra sbiadita e un po' consumata ---------- */
+
+:root.gluten-free {
+  --oro: #D6D3AE;
+  --oro-chiaro: #E5E3CB;
+  --ambra: #9FA088;
+  --ambra-scura: #6F725C;
+  --crema: #EDF0EC;
+  --crema-scura: #D9DED7;
+  --marrone: #39424A;
+  --marrone-medio: #5B656D;
+  --bianco: #F6F8F5;
+}
+
+.gluten-free body {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(150, 160, 150, .16) 0 6px, transparent 7px),
+    radial-gradient(circle at 78% 42%, rgba(150, 160, 150, .12) 0 4px, transparent 5px);
+  padding-right: calc(28px + env(safe-area-inset-right));
+}
+
+/* grana e bordi scuriti, come una vecchia foto lasciata al sole */
+.gluten-free body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  background:
+    radial-gradient(ellipse at center, transparent 55%, rgba(40, 48, 55, .22) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .22 0 0 0 0 .25 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  opacity: .5;
+}
+
+.gluten-free .boccale { filter: grayscale(.75) brightness(1.08) drop-shadow(3px 3px 0 rgba(57, 66, 74, .25)); }
+.gluten-free .pulsante-condividi:hover { background: #B3B49C; }
+.gluten-free .interruttore { border-style: solid; background: var(--oro); }
+
+.fascia-gf {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+  width: calc(28px + env(safe-area-inset-right));
+  padding-right: env(safe-area-inset-right);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  background: var(--marrone);
+  color: var(--oro-chiaro);
+  font-weight: 700;
+  font-size: .72rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.fascia-gf[hidden] { display: none; }
+
 /* ---------- Smartphone: tutto in una schermata, senza scorrere ---------- */
 
 @media (max-width: 819px) {
@@ -459,6 +543,7 @@ body {
   }
   .pulsante:active { transform: translate(3px, 3px); }
   .pulsante-condividi { min-height: 50px; font-size: clamp(.92rem, 4.3vw, 1.05rem); }
+  .interruttore { margin-top: 8px; min-height: 32px; padding: 4px 14px; font-size: .74rem; }
 
   .condivisione { padding-top: 2px; }
   .condivisione .nota {
