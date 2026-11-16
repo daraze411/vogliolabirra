@@ -178,7 +178,8 @@
     return "🍺 BEER ORACLE 🍺\nIL MASTRO BIRRAIO HA PARLATO\n\n" +
       EMOJI.A + " " + domande.A.domanda + "\n» " + corrente.A + "\n\n" +
       EMOJI.B + " " + domande.B.domanda + "\n» " + corrente.B + "\n\n" +
-      "Interroga anche tu il Mastro Birraio: " + INDIRIZZO + "\n" +
+      (location.hash === MODO_GF ? "(Versione gluten free: le birre sono tutte senza glutine.)\n\n" : "") +
+      "Interroga anche tu il Mastro Birraio: " + INDIRIZZO + (location.hash === MODO_GF ? "#gluten-free" : "") + "\n" +
       "(Satira. Nessun consiglio reale: bevi responsabilmente.)";
   }
 
@@ -269,16 +270,122 @@
   var C = {
     larghezza: 1080,
     margine: 60,
-    crema: "#FFF6DE",
-    bianco: "#FFFDF6",
-    oro: "#F2B705",
-    oroChiaro: "#FFD24D",
-    ambra: "#E08A00",
-    marrone: "#3B2210",
-    marroneMedio: "#6B4423",
     ui: '"Poppins", system-ui, sans-serif',
     oracolo: '"Lora", Georgia, serif'
   };
+
+  // Colori dell'immagine: gli stessi della pagina, normale o gluten free
+  var COLORI_NORMALI = {
+    crema: "#FFF6DE", bianco: "#FFFDF6", oro: "#F2B705", oroChiaro: "#FFD24D",
+    ambra: "#E08A00", marrone: "#3B2210", marroneMedio: "#6B4423"
+  };
+  var COLORI_GLUTEN_FREE = {
+    crema: "#EDF0EC", bianco: "#F6F8F5", oro: "#D6D3AE", oroChiaro: "#E5E3CB",
+    ambra: "#9FA088", marrone: "#39424A", marroneMedio: "#5B656D"
+  };
+
+  // Boccale scolorito, come nella pagina (fatto a mano: i filtri del canvas non funzionano su tutti i telefoni)
+  function sbiadisci(img) {
+    var c = document.createElement("canvas");
+    c.width = img.naturalWidth || 128; c.height = img.naturalHeight || 140;
+    var x = c.getContext("2d");
+    x.drawImage(img, 0, 0, c.width, c.height);
+    var d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+    for (var i = 0; i < p.length; i += 4) {
+      var g = p[i] * .3 + p[i + 1] * .59 + p[i + 2] * .11;
+      p[i] = Math.min(255, (p[i] * .25 + g * .75) * 1.06);
+      p[i + 1] = Math.min(255, (p[i + 1] * .25 + g * .75) * 1.06);
+      p[i + 2] = Math.min(255, (p[i + 2] * .25 + g * .75) * 1.06);
+    }
+    x.putImageData(d, 0, 0);
+    return c;
+  }
+
+  // Grana leggera e bordi scuriti, come una vecchia foto lasciata al sole
+  function invecchia(ctx, W, H) {
+    var t = document.createElement("canvas");
+    t.width = t.height = 160;
+    var x = t.getContext("2d"), d = x.createImageData(160, 160);
+    for (var i = 0; i < d.data.length; i += 4) {
+      d.data[i] = 40; d.data[i + 1] = 46; d.data[i + 2] = 52;
+      d.data[i + 3] = Math.random() * 38;
+    }
+    x.putImageData(d, 0, 0);
+    ctx.save();
+    ctx.fillStyle = ctx.createPattern(t, "repeat");
+    ctx.fillRect(0, 0, W, H);
+    var v = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.hypot(W, H) / 2);
+    v.addColorStop(0, "rgba(40,48,55,0)");
+    v.addColorStop(1, "rgba(40,48,55,.22)");
+    ctx.fillStyle = v;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+
+  // Testo lungo un arco: sopra le lettere guardano fuori, sotto guardano dentro (sempre leggibili)
+  function testoSuArco(ctx, testo, r, sopra) {
+    var spazio = 1, tot = 0, i;
+    for (i = 0; i < testo.length; i++) tot += ctx.measureText(testo[i]).width + spazio;
+    tot -= spazio;
+    var ang = tot / r, a = (sopra ? -Math.PI / 2 - ang / 2 : Math.PI / 2 + ang / 2);
+    for (i = 0; i < testo.length; i++) {
+      var w = ctx.measureText(testo[i]).width, m = (w + spazio) / 2 / r;
+      a += sopra ? m : -m;
+      ctx.save();
+      ctx.rotate(a + (sopra ? Math.PI / 2 : -Math.PI / 2));
+      ctx.translate(0, sopra ? -r : r);
+      // la rotazione è già sull'arco: il carattere va centrato sul punto
+      ctx.fillText(testo[i], 0, 0);
+      ctx.restore();
+      a += sopra ? m : -m;
+    }
+  }
+
+  // Bollino "gluten free": stesso disegno di quello della pagina, in coordinate 200 x 200
+  function disegnaBollino(ctx, cx, cy, diametro, rotazione) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rotazione);
+    var k = diametro / 200;
+    ctx.scale(k, k);
+    ctx.translate(-100, -100);
+    function cerchio(r, riempi, bordo, spessore) {
+      ctx.beginPath(); ctx.arc(100, 100, r, 0, Math.PI * 2);
+      if (riempi) { ctx.fillStyle = riempi; ctx.fill(); }
+      if (bordo) { ctx.lineWidth = spessore; ctx.strokeStyle = bordo; ctx.stroke(); }
+    }
+    // ombra netta
+    ctx.save(); ctx.translate(4, 6); cerchio(96, "rgba(57,66,74,.35)"); ctx.restore();
+    cerchio(96, C.bianco, C.marrone, 6);
+    cerchio(90, null, C.marrone, 1.5);
+    cerchio(62, C.oro, C.marrone, 3);
+
+    ctx.fillStyle = C.marrone;
+    ctx.font = "700 14.5px " + C.ui;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    ctx.save(); ctx.translate(100, 100); testoSuArco(ctx, "IN QUESTA VERSIONE", 68, true); ctx.restore();
+    ctx.save(); ctx.translate(100, 100); testoSuArco(ctx, "LE BIRRE SONO TUTTE", 84, false); ctx.restore();
+
+    // spiga di grano
+    ctx.strokeStyle = C.marrone; ctx.lineCap = "round"; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(100, 104); ctx.lineTo(100, 60); ctx.stroke();
+    function chicco(x, y, rot) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+      ctx.beginPath(); ctx.ellipse(0, 0, 4.2, 8, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    }
+    var t = 38 * Math.PI / 180;
+    chicco(100, 56, 0);
+    [66, 77, 88].forEach(function (y) { chicco(91, y, -t); chicco(109, y, t); });
+    // barra diagonale
+    ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(70, 54); ctx.lineTo(130, 106); ctx.stroke();
+
+    ctx.font = "700 17px " + C.ui;
+    ctx.fillText("GLUTEN", 100, 134);
+    ctx.fillText("FREE", 100, 152);
+    ctx.restore();
+  }
 
   var boccale = null;
   function caricaBoccale() {
@@ -401,8 +508,11 @@
   }
 
   function creaImmagine() {
+    var gf = location.hash === MODO_GF;
+    Object.assign(C, gf ? COLORI_GLUTEN_FREE : COLORI_NORMALI);
     return Promise.all([caricaFont(), caricaBoccale()]).then(function (ris) {
       var img = ris[1];
+      if (img && gf) img = sbiadisci(img);
       var canvas = document.createElement("canvas");
       var ctx = canvas.getContext("2d");
       var W = C.larghezza;
@@ -478,6 +588,11 @@
       ctx.fillStyle = C.marrone;
       ctx.fillText(INDIRIZZO.replace(/^https?:\/\//, "").replace(/\/$/, ""), W / 2, y);
 
+      if (gf) {
+        invecchia(ctx, W, H);
+        disegnaBollino(ctx, W - 140, hTestata - 20, 230, 11 * Math.PI / 180);
+      }
+
       return new Promise(function (ok, ko) {
         canvas.toBlob(function (b) { b ? ok(b) : ko(new Error("PNG non creato")); }, "image/png");
       });
@@ -514,12 +629,14 @@
     var gf = location.hash === MODO_GF;
     document.documentElement.classList.toggle("gluten-free", gf);
     $("#fascia-gf").hidden = !gf;
+    $("#piede-gf").hidden = !gf;
     var b = $("#gluten-free");
     b.textContent = gf ? "🍺 TORNA ALLA VERSIONE NORMALE" : "🌾 VERSIONE GLUTEN FREE";
     b.setAttribute("aria-pressed", gf ? "true" : "false");
     var colore = document.querySelector('meta[name="theme-color"]');
     if (colore) colore.setAttribute("content", gf ? "#39424A" : "#3B2210");
     adattaTutte();
+    if (entrambe()) immagine = creaImmagine();
   }
 
   function cambiaModo() {

@@ -445,7 +445,6 @@ body {
   background-image:
     radial-gradient(circle at 12% 18%, rgba(150, 160, 150, .16) 0 6px, transparent 7px),
     radial-gradient(circle at 78% 42%, rgba(150, 160, 150, .12) 0 4px, transparent 5px);
-  padding-right: calc(28px + env(safe-area-inset-right));
 }
 
 /* grana e bordi scuriti, come una vecchia foto lasciata al sole */
@@ -466,28 +465,34 @@ body {
 .gluten-free .pulsante-condividi:hover { background: #B3B49C; }
 .gluten-free .interruttore { border-style: solid; background: var(--oro); }
 
-.fascia-gf {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 15;
-  width: calc(28px + env(safe-area-inset-right));
-  padding-right: env(safe-area-inset-right);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  writing-mode: vertical-rl;
-  background: var(--marrone);
-  color: var(--oro-chiaro);
-  font-weight: 700;
-  font-size: .72rem;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
+/* bollino "gluten free", come sulle confezioni del supermercato */
+.bollino-gf {
+  position: absolute;
+  bottom: -72px;
+  right: 14px;
+  z-index: 5;
+  width: 90px;
+  transform: rotate(11deg);
+  filter: drop-shadow(2px 3px 0 rgba(57, 66, 74, .35));
 }
-.fascia-gf[hidden] { display: none; }
+.bollino-gf[hidden] { display: none; }
+.bollino-gf svg { display: block; width: 100%; height: auto; }
+.b-fondo { fill: var(--bianco); stroke: var(--marrone); stroke-width: 6; }
+.b-filo { fill: none; stroke: var(--marrone); stroke-width: 1.5; }
+.b-centro { fill: var(--oro); stroke: var(--marrone); stroke-width: 3; }
+.b-arco { font-family: var(--font-ui); font-weight: 700; font-size: 14.5px; letter-spacing: .06em; fill: var(--marrone); }
+.b-spiga { fill: var(--marrone); }
+.b-spiga line { stroke: var(--marrone); stroke-width: 3.5; stroke-linecap: round; }
+.b-sbarra { stroke: var(--marrone); stroke-width: 7; stroke-linecap: round; }
+.b-gluten { font-family: var(--font-ui); font-weight: 700; font-size: 17px; letter-spacing: .05em; fill: var(--marrone); }
+
+.piede-gf { margin: 0 0 6px; color: var(--marrone); }
+.piede-gf[hidden] { display: none; }
+.gluten-free .testata { overflow: visible; }
+
+@media (min-width: 820px) {
+  .bollino-gf { width: 190px; bottom: -100px; right: max(24px, calc(50% - 560px)); }
+}
 
 /* ---------- Smartphone: tutto in una schermata, senza scorrere ---------- */
 
@@ -524,6 +529,7 @@ body {
   }
   .etichetta { display: none; }
   .domanda { font-size: clamp(1rem, 4.6vw, 1.15rem); }
+  .gluten-free .domanda { font-size: clamp(.9rem, 4vw, 1.05rem); }
 
   .risposta {
     min-height: 0;
@@ -544,6 +550,7 @@ body {
   .pulsante:active { transform: translate(3px, 3px); }
   .pulsante-condividi { min-height: 50px; font-size: clamp(.92rem, 4.3vw, 1.05rem); }
   .interruttore { margin-top: 8px; min-height: 32px; padding: 4px 14px; font-size: .74rem; }
+
 
   .condivisione { padding-top: 2px; }
   .condivisione .nota {

@@ -28,6 +28,29 @@
       <img class="boccale boccale-dx" src="icons/boccale.svg" alt="" width="128" height="140">
     </div>
     <p class="sottotitolo">INTERROGA IL MASTRO BIRRAIO</p>
+    <div class="bollino-gf" id="fascia-gf" hidden role="img" aria-label="In questa versione le birre sono tutte gluten free">
+      <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="arco-alto" d="M 32,100 A 68,68 0 0 1 168,100"/>
+          <path id="arco-basso" d="M 16,100 A 84,84 0 0 0 184,100"/>
+        </defs>
+        <circle cx="100" cy="100" r="96" class="b-fondo"/>
+        <circle cx="100" cy="100" r="62" class="b-centro"/>
+        <circle cx="100" cy="100" r="90" class="b-filo"/>
+        <text class="b-arco"><textPath href="#arco-alto" startOffset="50%" text-anchor="middle">IN QUESTA VERSIONE</textPath></text>
+        <text class="b-arco"><textPath href="#arco-basso" startOffset="50%" text-anchor="middle">LE BIRRE SONO TUTTE</textPath></text>
+        <g class="b-spiga">
+          <line x1="100" y1="104" x2="100" y2="60"/>
+          <ellipse cx="100" cy="56" rx="4.2" ry="8"/>
+          <ellipse cx="91" cy="66" rx="4.2" ry="8" transform="rotate(-38 91 66)"/><ellipse cx="109" cy="66" rx="4.2" ry="8" transform="rotate(38 109 66)"/>
+          <ellipse cx="91" cy="77" rx="4.2" ry="8" transform="rotate(-38 91 77)"/><ellipse cx="109" cy="77" rx="4.2" ry="8" transform="rotate(38 109 77)"/>
+          <ellipse cx="91" cy="88" rx="4.2" ry="8" transform="rotate(-38 91 88)"/><ellipse cx="109" cy="88" rx="4.2" ry="8" transform="rotate(38 109 88)"/>
+        </g>
+        <line class="b-sbarra" x1="70" y1="54" x2="130" y2="106"/>
+        <text class="b-gluten" x="100" y="128" text-anchor="middle">GLUTEN</text>
+        <text class="b-gluten" x="100" y="146" text-anchor="middle">FREE</text>
+      </svg>
+    </div>
   </header>
 
   <main class="contenuto">
@@ -56,9 +79,8 @@
     </section>
   </main>
 
-  <aside class="fascia-gf" id="fascia-gf" hidden>In questa versione le birre sono tutte gluten free</aside>
-
   <footer class="piede">
+    <p class="piede-gf" id="piede-gf" hidden><strong>In questa versione le birre sono tutte gluten free.</strong></p>
     <p class="piede-corto"><strong>Satira:</strong> risposte casuali, non consigli sul consumo di alcol. Bevi responsabilmente.</p>
     <p class="piede-lungo"><strong>Avvertenza:</strong> Beer Oracle è un gioco satirico. Le risposte sono estratte a caso da un elenco scritto per ridere: non sono consigli sul consumo di alcol, né su nient'altro. Se bevi, fallo con moderazione e responsabilmente, e non metterti alla guida.</p>
     <p class="piede-piccolo">Nessuna registrazione, nessuna pubblicità, nessun tracciamento. Solo un oracolo inutile.</p>
