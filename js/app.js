@@ -601,6 +601,11 @@
 
   /* ---------- Aggiornamenti (service worker) ---------- */
 
+  function mostraVersione() {
+    const el = document.getElementById("versione");
+    if (el && self.VERSIONE) el.textContent = "v" + self.VERSIONE;
+  }
+
   function registraServiceWorker() {
     if (!("serviceWorker" in navigator)) return;
     // se c'era già una versione installata, quando subentra quella nuova la pagina si ricarica da sola
@@ -674,6 +679,7 @@
     caricaArchivio();
     caricaFont();
     caricaBoccale();
+    mostraVersione();
     registraServiceWorker();
   });
 })();

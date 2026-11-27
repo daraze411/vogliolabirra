@@ -32,7 +32,7 @@ Non serve toccare altro: l'app scarica sempre l'archivio più recente quando è 
 
 ## Modificare grafica o codice
 
-Dopo aver cambiato HTML, CSS, JavaScript, icone o font, apri `sw.js` e aumenta il valore di `VERSIONE` (es. da `2026-11-05-2` a `2026-11-05-3`). Chi ha l'app installata riceve la nuova versione da solo alla prima apertura con la connessione attiva.
+Dopo aver cambiato HTML, CSS, JavaScript, icone o font, apri `js/versione.js` e aumenta il valore di `VERSIONE` (compare anche in alto nella pagina) (es. da `2026-11-05-2` a `2026-11-05-3`). Chi ha l'app installata riceve la nuova versione da solo alla prima apertura con la connessione attiva.
 
 ## Struttura
 

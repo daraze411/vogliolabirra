@@ -5,17 +5,18 @@
      sempre aggiornati e coerenti tra loro; senza connessione si usa la copia salvata.
    - Una nuova versione si attiva da sola alla prima apertura dell'app.
 
-   Dopo una modifica conviene aumentare VERSIONE qui sotto: così anche la copia
+   Dopo una modifica conviene aumentare VERSIONE in js/versione.js: così anche la copia
    per l'uso offline viene rinnovata subito.
    ========================================================== */
 
-const VERSIONE = "2026-11-27-1";
+importScripts("js/versione.js"); // definisce VERSIONE
 const CACHE = "beer-oracle-" + VERSIONE;
 
 const FILE = [
   "./",
   "index.html",
   "css/style.css",
+  "js/versione.js",
   "js/app.js",
   "data/risposte.json",
   "manifest.webmanifest",
