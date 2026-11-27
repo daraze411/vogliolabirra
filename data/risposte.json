@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-11-07",
+  "aggiornato": "2026-11-27",
   "fonte": "Beer_Oracle_Archivio_Risposte.xlsm",
   "statiVisibili": [
     "Attiva",
@@ -240,6 +240,111 @@
           "n": 46,
           "testo": "Se ti stai facendo punturoni di cortisone forse è meglio non bere oggi. Dai, una.",
           "stato": "Nuova"
+        },
+        {
+          "n": 47,
+          "testo": "Tre. Una per te, una per il tuo io del passato e una per quello del futuro, che tanto non si ricorderà di niente.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 48,
+          "testo": "Tante quante le piante che hai fatto morire in casa. Il basilico ti saluta dall'aldilà.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 49,
+          "testo": "Una per ogni scheda aperta nel browser. Sì, anche quella del 2019.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 50,
+          "testo": "Conta i calzini spaiati nel cassetto: quello è il tuo numero. Il Mastro Birraio non risponde dei danni.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 51,
+          "testo": "Cinque, come i sette nani dopo che è crollata la miniera.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 52,
+          "testo": "Una per ogni volta che hai detto «domani mi metto a dieta». Addio.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 53,
+          "testo": "Una per ogni notifica che hai ignorato nel gruppo WhatsApp dei colleghi.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 54,
+          "testo": "Lancia un sasso in un lago: bevine una per ogni rimbalzo. Se affonda subito, ritenta.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 55,
+          "testo": "Il Mastro Birraio ha consultato le stelle, i fondi di caffè e il meteo di Bolzano. Risultato: quattro.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 56,
+          "testo": "Quattordici, ma solo se ti chiami Gino e hai l'Alfetta. Altrimenti cambia nome.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 57,
+          "testo": "Una per ogni password che hai dimenticato questo mese. Te le ricorderai dopo la quinta.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 58,
+          "testo": "Una per ogni carattere speciale che ha la tua password del Wi-Fi.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 59,
+          "testo": "Se sblocchi lo smartphone con un pin numerico, ecco la risposta. No dai, conta solo le prime due cifre.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 60,
+          "testo": "Una per ogni persona che ti ha guardato male oggi.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 61,
+          "testo": "Tre per ogni volta che hai fatto la battuta \"prendo due banane perché una la mangio\".",
+          "stato": "Nuova"
+        },
+        {
+          "n": 62,
+          "testo": "Quante ne servono per convincerti che sai ballare il flamenco. Quattro o cinque dovrebbero bastare.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 63,
+          "testo": "Una per ogni volta che hai detto a qualcuno «mi raccomando, non perdiamoci di vista» con l'intenzione di perderlo di vista.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 64,
+          "testo": "Il numero che ti è uscito alla tombola di Natale del 1998. Te lo ricordi? Il Mastro Birraio sì. C'era. Ti guardava.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 65,
+          "testo": "Cinque sesti di una pinta più 3/8 di una lattina da 33 cl.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 66,
+          "testo": "Tante quante le volte che ti sei augurato la morte durante un tour all'Ikea.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 67,
+          "testo": "Una per ogni volta che hai cliccato «Ho letto e accetto i termini e le condizioni». Qui si rischia!",
+          "stato": "Nuova"
         }
       ]
     },
@@ -455,6 +560,106 @@
         {
           "n": 42,
           "testo": "Quella del Birrificio di Barassi, perché sei stato/a bravo/a!",
+          "stato": "Nuova"
+        },
+        {
+          "n": 43,
+          "testo": "Una birra scura fermentata nella cantina di un monaco che non parla da trent'anni. Ogni tanto ride, e nessuno sa perché.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 44,
+          "testo": "Quella che ti offre uno sconosciuto con i baffi a manubrio e un cappellino della Triestina. In una stazione di servizio. Di sera.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 45,
+          "testo": "Una weiss, perché oggi ti senti bavarese dentro anche se hai i parenti a Isernia.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 46,
+          "testo": "Una birra al gusto di lunedì mattina: amara, pesante e arriva sempre troppo presto.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 47,
+          "testo": "Una lager ghiacciata, bevuta dentro una vasca da bagno piena di palline colorate. Quando hai finito, conta i reni.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 48,
+          "testo": "Quella che il tuo vicino ha lasciato fuori dalla porta. Non è un regalo, ma la vita è breve.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 49,
+          "testo": "Una trappista, prodotta da monaci pentiti che bestemmiano più di un veneto incazzato.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 50,
+          "testo": "Una birra al sapore di nostalgia: sa di estate del 2003, ghiaccioli e motorini senza marmitta.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 51,
+          "testo": "Una birra artigianale chiamata «Il Lamento della Capra Sgozzata». È rossa. Non sa di birra.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 52,
+          "testo": "Una bottiglia da 33, bevuta con la cannuccia, giusto per far soffrire il Mastro Birraio.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 53,
+          "testo": "Una sour, acida come la tua ex quando ha visto le foto delle tue vacanze.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 54,
+          "testo": "Quella fatta dal tuo amico in garage. È torbida, sa di calzino e lui ti guarda negli occhi aspettando un complimento. Mentigli.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 55,
+          "testo": "Una barley wine, perché vorresti bere vino ma hai paura di tradire la birra.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 56,
+          "testo": "Una birra brassata da gnomi da giardino che di notte si animano. Hanno un business plan migliore del tuo.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 57,
+          "testo": "Una rossa doppio malto, servita da un cameriere che ti chiama «capo» anche se non vi siete mai visti.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 58,
+          "testo": "Una birra di Natale, anche se è luglio. Il Mastro Birraio non conosce calendari.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 59,
+          "testo": "Una lager in lattina, aperta con troppa foga: il primo sorso finisce sul pavimento, il secondo sulla camicia.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 60,
+          "testo": "Una birra al cioccolato, perché hai bisogno di coccole e non sai chiederle.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 61,
+          "testo": "Un'ambrata, scelta guardando negli occhi un gatto. Se il gatto sbadiglia, cambiala.",
+          "stato": "Nuova"
+        },
+        {
+          "n": 62,
+          "testo": "Una NEIPA torbida come il tuo futuro, ma molto più profumata.",
           "stato": "Nuova"
         }
       ]

@@ -9,7 +9,7 @@
    per l'uso offline viene rinnovata subito.
    ========================================================== */
 
-const VERSIONE = "2026-11-16-5";
+const VERSIONE = "2026-11-27-1";
 const CACHE = "beer-oracle-" + VERSIONE;
 
 const FILE = [
