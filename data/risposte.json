@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-11-27",
+  "aggiornato": "2026-12-08",
   "fonte": "Beer_Oracle_Archivio_Risposte.xlsm",
   "statiVisibili": [
     "Attiva",
@@ -344,6 +344,11 @@
         {
           "n": 67,
           "testo": "Una per ogni volta che hai cliccato «Ho letto e accetto i termini e le condizioni». Qui si rischia!",
+          "stato": "Nuova"
+        },
+        {
+          "n": 68,
+          "testo": "Tante quanti i giorni che mancano a Natale.",
           "stato": "Nuova"
         }
       ]
